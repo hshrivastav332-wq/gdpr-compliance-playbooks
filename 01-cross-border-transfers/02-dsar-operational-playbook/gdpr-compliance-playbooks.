@@ -1,0 +1,32 @@
+---
+
+## 📄 Module 3: `03-privacy-by-design-audit/README.md`
+
+Copy and paste this into `03-privacy-by-design-audit/README.md`:
+
+```markdown
+# Module 3: Privacy by Design (PbD) & Cookie Consent Architecture
+
+An audit matrix and technical specification enforcing **GDPR Article 25 (Data Protection by Design & Default)** and **ePrivacy Directive** consent mechanics.
+
+---
+
+## 📑 Core Documentation
+
+1. [Product Feature Privacy Audit](./product-pbd-audit.md)
+2. [Cookie & Tracking Script Inventory](./cookie-inventory.md)
+3. [Consent Banner Architecture & Wireframe SOP](./banner-architecture.md)
+
+---
+
+## 🍪 Cookie Classification Summary
+
+| Category | Prior Consent Required? | Execution Rule | Example Scripts |
+| :--- | :--- | :--- | :--- |
+| **Strictly Necessary** | **NO** (Exempt) | Load immediately on request | `PHPSESSID`, CSRF Tokens |
+| **Analytics & Performance** | **YES** | Blocked until explicit opt-in | Google Analytics (`_ga`) |
+| **Targeting & Advertising** | **YES** | Blocked until explicit opt-in | Meta Pixel (`_fbp`), LinkedIn Insight |
+| **Functional** | **YES** | Blocked until explicit opt-in | Intercom Chat, Zendesk Widget |
+
+> [!IMPORTANT]
+> All non-essential scripts must be hard-blocked via Google Tag Manager (GTM) prior to receiving explicit user consent. Pre-ticked boxes or implied consent (scrolling) are strictly prohibited.
